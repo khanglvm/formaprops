@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FormaProps | Watertight hard-surface 3D props</title>
+<meta name="description" content="Watertight hard-surface props in GLB, FBX, OBJ, STL and .forma source. Four props are free under MIT; FormaProps Pro has all 16 for $29.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e1013">
+<meta property="og:title" content="FormaProps">
+<meta property="og:description" content="Watertight hard-surface props for game engines and 3D printers.">
+<meta property="og:image" content="./renders/formaprops-showcase-2x2.jpg">
+<link rel="preload" as="fetch" href="./catalog.json" crossorigin>
+<style>
+:root {
+  --ground: #0e1013;
+  --panel: #14171b;
+  --panel-2: #191d22;
+  --line: #262b32;
+  --line-strong: #353b44;
+  --text: #ece9e2;
+  --muted: #9b978e;
+  --faint: #6c6a64;
+  --amber: #d8922c;
+  --amber-ink: #1a1206;
+  --cyan: #3aa6c2;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --radius: 6px;
+  --wrap: 1240px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden]:not([hidden="until-found"]) { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font: 15px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+svg.icon { width: 16px; height: 16px; flex: none; }
+
+/* Header */
+.site-head {
+  position: sticky; top: 0; z-index: 10;
+  background: rgb(14 16 19 / 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.site-head .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 650; letter-spacing: -0.01em; font-size: 16px; }
+.brand svg { width: 22px; height: 22px; color: var(--amber); }
+.site-nav { display: flex; gap: 22px; margin-right: auto; }
+.site-nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+.site-nav a:hover { color: var(--text); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 0 16px;
+  border-radius: var(--radius); border: 1px solid var(--line-strong);
+  background: var(--panel-2); color: var(--text);
+  font-size: 14px; font-weight: 550; text-decoration: none; cursor: pointer;
+  transition: border-color .15s, background-color .15s;
+}
+.btn:hover { border-color: #4a515c; background: #1e2329; }
+.btn-amber { background: var(--amber); border-color: var(--amber); color: var(--amber-ink); }
+.btn-amber:hover { background: #e6a03a; border-color: #e6a03a; }
+.btn-sm { min-height: 34px; padding: 0 12px; font-size: 13px; }
+
+/* Intro */
+.intro { padding: 44px 0 22px; }
+h1 {
+  margin: 0; max-width: 22ch;
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.08;
+  font-weight: 640; letter-spacing: -0.025em;
+}
+h2 { margin: 0; font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.2; font-weight: 620; letter-spacing: -0.015em; }
+h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+
+/* Inspector */
+.inspector {
+  display: grid; gap: 1px;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  background: var(--line);
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+}
+@media (max-width: 960px) { .inspector { grid-template-columns: 1fr; } }
+.viewer, .specs { background: var(--panel); min-width: 0; }
+.viewer { display: flex; flex-direction: column; }
+.viewer-bar { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.tablist {
+  display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0;
+  scroll-padding-inline: 12px;
+}
+.tablist::-webkit-scrollbar { display: none; }
+[role="tab"] {
+  position: relative; flex: none;
+  background: none; border: 0; padding: 9px 12px; cursor: pointer;
+  color: var(--muted); font-size: 13.5px; font-weight: 550; border-radius: 4px;
+}
+[role="tab"]:hover { color: var(--text); background: rgb(255 255 255 / 0.04); }
+[role="tab"][aria-selected="true"] { color: var(--text); }
+[role="tab"][aria-selected="true"]::after {
+  content: ""; position: absolute; inset: auto 10px 0;
+  border-block-end: 2px solid var(--amber);
+}
+.step-btns { display: flex; gap: 6px; margin-left: auto; }
+.icon-btn {
+  display: inline-grid; place-items: center; width: 34px; height: 34px;
+  border-radius: var(--radius); border: 1px solid var(--line-strong);
+  background: var(--panel-2); cursor: pointer; color: var(--muted);
+}
+.icon-btn:hover { color: var(--text); border-color: #4a515c; }
+.stage { display: grid; position: relative; background: #e9edf1; }
+.stage > [role="tabpanel"] { grid-area: 1 / 1; }
+.view { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .2s; }
+.view-quad { background: #eef1f6; }
+.view-blueprint { background: #f8fafc; }
+.stage[aria-busy="true"] img { opacity: .55; }
+.view-meta {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 9px 14px; border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--faint);
+}
+.view-meta a { color: var(--muted); text-decoration: none; }
+.view-meta a:hover { color: var(--cyan); text-decoration: underline; }
+
+.specs { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 20px; }
+.specs-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.specs-head h2:focus { outline: none; }
+.tag {
+  flex: none; display: inline-block; padding: 3px 8px; margin-top: 4px;
+  border-radius: 4px; font: 600 11px/1.4 var(--mono); letter-spacing: 0.06em;
+  border: 1px solid currentColor;
+}
+.tag-free { color: var(--amber); }
+.tag-pro { color: var(--cyan); }
+.spec-list { margin: 0; display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--line); }
+.spec-list dt, .spec-list dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.spec-list dt { color: var(--muted); font-size: 13.5px; padding-right: 18px; }
+.spec-list dd { text-align: right; font-family: var(--mono); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.spec-list dd.dd-text { font-family: var(--sans); }
+.spec-list dd small { color: var(--faint); font-size: 12px; }
+.manifold-ok { color: var(--cyan); }
+.manifold-bad { color: #e0664a; }
+.readout { display: block; margin-top: 2px; color: var(--amber); font-size: 12px; }
+
+.actions { display: flex; flex-direction: column; gap: 12px; }
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.dl {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 11px; border-radius: var(--radius);
+  border: 1px solid var(--line-strong); background: var(--panel-2);
+  text-decoration: none; font: 600 13px/1.2 var(--mono);
+}
+.dl:hover { border-color: var(--amber); }
+.dl b { font-weight: 600; }
+.dl span { margin-left: auto; color: var(--faint); font-weight: 500; font-size: 11.5px; }
+.dl svg { color: var(--amber); }
+.fine { margin: 0; color: var(--muted); font-size: 13px; }
+.fine a { color: var(--text); }
+.pro-copy { margin: 0; color: var(--text); font-size: 14px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Sections */
+.section { padding: 76px 0 0; }
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.filter {
+  padding: 7px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line-strong); background: transparent; color: var(--muted);
+  font-size: 13px; font-weight: 550;
+}
+.filter:hover { color: var(--text); }
+.filter[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--ground); }
+
+/* Grid */
+.grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.grid li[hidden] { display: none; }
+.card {
+  display: flex; flex-direction: column; width: 100%; padding: 0; text-align: left; cursor: pointer;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+  transition: border-color .15s, transform .15s;
+}
+.card:hover { border-color: var(--line-strong); }
+.card[aria-current="true"] { border-color: var(--amber); }
+.card-img { position: relative; background: #dfe3e8; }
+.card-img img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; }
+.card-img .tag { position: absolute; top: 10px; left: 10px; margin: 0; background: rgb(14 16 19 / 0.88); }
+.card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
+.card-name { font-weight: 600; font-size: 14.5px; line-height: 1.3; }
+.card-stats { display: flex; gap: 14px; font: 12px/1.4 var(--mono); color: var(--faint); font-variant-numeric: tabular-nums; }
+
+/* Import guides */
+.guide { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
+.guide .tablist { padding: 8px 10px 0; border-bottom: 1px solid var(--line); }
+.guide-panels { display: grid; }
+.guide-panels > [role="tabpanel"] { grid-area: 1 / 1; }
+.guide-body { padding: 22px 24px 26px; display: grid; gap: 18px; max-width: 860px; }
+.guide-body ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+.guide-body li::marker { color: var(--faint); font-family: var(--mono); font-size: 13px; }
+.guide-body p { margin: 0; color: var(--muted); }
+code { font-family: var(--mono); font-size: 0.92em; color: var(--text); background: #1d2127; padding: 1px 5px; border-radius: 3px; }
+.code {
+  position: relative; margin: 0; border: 1px solid var(--line); border-radius: var(--radius);
+  background: #0b0d10; overflow: hidden;
+}
+.code-head { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 6px 14px; border-bottom: 1px solid var(--line); font: 12px var(--mono); color: var(--faint); }
+.code pre { margin: 0; padding: 14px; overflow-x: auto; font: 13px/1.6 var(--mono); color: #d5d2ca; }
+.code pre code { background: none; padding: 0; font-size: inherit; }
+.copy-btn { background: none; border: 1px solid var(--line-strong); color: var(--muted); border-radius: 4px; padding: 3px 8px; font-size: 12px; cursor: pointer; }
+.copy-btn:hover { color: var(--text); }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.data-table th, .data-table td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); }
+.data-table th { color: var(--muted); font-weight: 550; font-size: 12.5px; }
+.data-table td { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.table-scroll { overflow-x: auto; }
+
+/* Pricing */
+.compare { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.compare table { width: 100%; border-collapse: collapse; }
+.compare th, .compare td { padding: 14px 20px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.compare thead th { font-size: 15px; font-weight: 620; padding-top: 20px; }
+.compare thead th:nth-child(3) { color: var(--amber); }
+.compare tbody th { color: var(--muted); font-weight: 500; font-size: 13.5px; width: 22%; }
+.compare tbody td { font-size: 14px; }
+.compare tr:last-child > * { border-bottom: 0; }
+.compare td:nth-child(3), .compare th:nth-child(3) { background: rgb(216 146 44 / 0.05); }
+.price { font: 600 22px/1.2 var(--mono); }
+.price small { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+/* Footer */
+.site-foot { margin-top: 90px; border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--faint); font-size: 13px; }
+.site-foot .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.site-foot nav { display: flex; gap: 18px; flex-wrap: wrap; }
+.site-foot a { color: var(--muted); text-decoration: none; }
+.site-foot a:hover { color: var(--text); }
+
+@media (max-width: 720px) {
+  .site-nav { display: none; }
+  .site-head .wrap { justify-content: space-between; }
+  .specs { padding: 18px; }
+  .compare th, .compare td { padding: 12px 12px; }
+  .guide-body { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="FormaProps home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></svg>
+      FormaProps
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#catalog">Catalog</a>
+      <a href="#import">Import</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <a class="btn btn-amber btn-sm" href="https://whop.com/khang-le/" data-pro-link>Get Pro for $29</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap intro">
+    <h1>Watertight hard-surface props for game engines and 3D printers</h1>
+  </div>
+
+  <div class="wrap">
+    <section class="inspector" id="inspector" aria-labelledby="prop-name">
+      <div class="viewer">
+        <div class="viewer-bar">
+          <div class="tablist" role="tablist" aria-label="Preview type" id="view-tabs">
+            <button type="button" role="tab" id="tab-beauty" aria-selected="true" data-view="beauty">Cycles render</button>
+            <button type="button" role="tab" id="tab-quad" aria-selected="false" tabindex="-1" data-view="quad">4-view CAD sheet</button>
+            <button type="button" role="tab" id="tab-blueprint" aria-selected="false" tabindex="-1" data-view="blueprint">Orthographic blueprint</button>
+          </div>
+          <div class="step-btns">
+            <button type="button" class="icon-btn" id="prev-prop" aria-label="Previous prop">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="next-prop" aria-label="Next prop">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <div role="tabpanel" id="panel-beauty" aria-labelledby="tab-beauty">
+            <div class="view"><img id="img-beauty" src="./previews/01-tactical-crate_beauty.jpg" width="800" height="600" alt="Tactical Armored Crate, Cycles render" fetchpriority="high"></div>
+          </div>
+          <div role="tabpanel" id="panel-quad" aria-labelledby="tab-quad" hidden>
+            <div class="view view-quad"><img id="img-quad" src="./previews/01-tactical-crate_quad.jpg" width="768" height="768" alt="Tactical Armored Crate, front, right, top and isometric views" loading="lazy" fetchpriority="low"></div>
+          </div>
+          <div role="tabpanel" id="panel-blueprint" aria-labelledby="tab-blueprint" hidden>
+            <div class="view view-blueprint"><img id="img-blueprint" src="./previews/01-tactical-crate_blueprint.svg" width="1200" height="900" alt="Tactical Armored Crate, dimensioned orthographic blueprint" loading="lazy" fetchpriority="low"></div>
+          </div>
+        </div>
+        <div class="view-meta mono">
+          <a id="view-file" href="./previews/01-tactical-crate_beauty.jpg" target="_blank" rel="noopener">previews/01-tactical-crate_beauty.jpg</a>
+          <span id="view-size">800 x 600 px</span>
+        </div>
+      </div>
+
+      <div class="specs">
+        <div class="specs-head">
+          <h2 id="prop-name" tabindex="-1">Tactical Armored Crate</h2>
+          <span class="tag tag-free" id="prop-tag">FREE MIT</span>
+        </div>
+        <dl class="spec-list">
+          <dt>Category</dt><dd id="s-category" class="dd-text">Storage &amp; Logistics</dd>
+          <dt>Triangles</dt><dd id="s-tris">2,108</dd>
+          <dt>Vertices</dt><dd id="s-verts">1,056</dd>
+          <dt>Dimensions <small>W x D x H</small></dt><dd id="s-size">1.082 x 0.645 x 0.48 m</dd>
+          <dt>Volume</dt><dd id="s-volume">0.2301 m³</dd>
+          <dt>GLB size</dt><dd id="s-glb">62.6 KB</dd>
+          <dt>STL size</dt><dd id="s-stl">103.0 KB</dd>
+          <dt>Manifold check</dt><dd id="s-manifold"><span class="manifold-ok">Watertight / 0 non-manifold</span><span class="readout">WT=ok | NM=0</span></dd>
+        </dl>
+
+        <div class="actions" id="free-actions">
+          <h3>Download</h3>
+          <div class="dl-grid" id="dl-grid">
+            <a class="dl" data-ext="glb" href="./starter/01-tactical-crate/01-tactical-crate.glb" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><b>GLB</b><span data-size="glb">62.6 KB</span></a>
+            <a class="dl" data-ext="fbx" href="./starter/01-tactical-crate/01-tactical-crate.fbx" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><b>FBX</b></a>
+            <a class="dl" data-ext="stl" href="./starter/01-tactical-crate/01-tactical-crate.stl" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><b>STL</b><span data-size="stl">103.0 KB</span></a>
+            <a class="dl" data-ext="obj" href="./starter/01-tactical-crate/01-tactical-crate.obj" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><b>OBJ</b></a>
+            <a class="dl" data-ext="forma" href="./starter/01-tactical-crate/01-tactical-crate.forma" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><b>.forma</b></a>
+          </div>
+          <p class="fine">Free under the <a href="./LICENSE">MIT license</a>, including commercial games, renders and prints.</p>
+        </div>
+
+        <div class="actions" id="pro-actions" hidden>
+          <h3>FormaProps Pro</h3>
+          <p class="pro-copy">This prop ships in Pro with the other 15: GLB, FBX, OBJ, STL, Blender 5.2 .blend and .forma source for each, plus SVG blueprints and a 10-seat commercial license.</p>
+          <div class="btn-row">
+            <a class="btn btn-amber" href="https://whop.com/khang-le/" data-pro-link>Get Pro for $29</a>
+            <button type="button" class="btn" id="try-free">Free prop in this family</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="section" id="catalog" aria-labelledby="catalog-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="catalog-title">Catalog</h2>
+        <div class="filters" role="group" aria-label="Filter by family" id="filters">
+          <button type="button" class="filter" aria-pressed="true" data-filter="all">All</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="Storage &amp; Logistics">Storage &amp; Logistics</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="Power &amp; Engineering">Power &amp; Engineering</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="Outpost Architecture">Outpost Architecture</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="Hardware &amp; Mechanical">Hardware &amp; Mechanical</button>
+        </div>
+      </div>
+      <ul class="grid" id="grid" aria-live="polite"></ul>
+    </div>
+  </section>
+
+  <section class="section" id="import" aria-labelledby="import-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="import-title">Import guides</h2></div>
+      <div class="guide">
+        <div class="tablist" role="tablist" aria-label="Target application" id="guide-tabs">
+          <button type="button" role="tab" id="g-tab-ue" aria-selected="true">Unreal Engine 5.7</button>
+          <button type="button" role="tab" id="g-tab-unity" aria-selected="false" tabindex="-1">Unity 6</button>
+          <button type="button" role="tab" id="g-tab-three" aria-selected="false" tabindex="-1">Three.js / R3F</button>
+          <button type="button" role="tab" id="g-tab-blender" aria-selected="false" tabindex="-1">Blender 5.2</button>
+          <button type="button" role="tab" id="g-tab-print" aria-selected="false" tabindex="-1">3D printing STL</button>
+        </div>
+        <div class="guide-panels">
+          <div role="tabpanel" id="g-panel-ue" aria-labelledby="g-tab-ue">
+            <div class="guide-body">
+              <ol>
+                <li>In the Content Drawer, click Import and choose <code><span data-slug-text>01-tactical-crate</span>.fbx</code>.</li>
+                <li>Drag the mesh into the level. The origin sits at the center of the base, so the prop rests on the floor when placed at height 0.</li>
+                <li>Materials arrive as flat colors. There are no texture files to relink.</li>
+              </ol>
+            </div>
+          </div>
+          <div role="tabpanel" id="g-panel-unity" aria-labelledby="g-tab-unity" hidden="until-found">
+            <div class="guide-body">
+              <ol>
+                <li>Drop <code><span data-slug-text>01-tactical-crate</span>.fbx</code> into the Assets folder.</li>
+                <li>To use the GLB instead, add the glTFast package (<code>com.unity.cloud.gltfast</code>) in the Package Manager, then drop in <code><span data-slug-text>01-tactical-crate</span>.glb</code>.</li>
+                <li>The props are modeled in meters, the unit Unity uses, with the origin at the center of the base.</li>
+              </ol>
+            </div>
+          </div>
+          <div role="tabpanel" id="g-panel-three" aria-labelledby="g-tab-three" hidden="until-found">
+            <div class="guide-body">
+              <div class="code">
+                <div class="code-head"><span>three.js</span><button type="button" class="copy-btn" data-copy>Copy</button></div>
+                <pre><code>import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+new GLTFLoader().load("/<span data-slug-text>01-tactical-crate</span>.glb", (gltf) =&gt; {
+  scene.add(gltf.scene);
+});</code></pre>
+              </div>
+              <div class="code">
+                <div class="code-head"><span>react-three-fiber</span><button type="button" class="copy-btn" data-copy>Copy</button></div>
+                <pre><code>import { useGLTF } from "@react-three/drei";
+
+export function Prop() {
+  const { scene } = useGLTF("/<span data-slug-text>01-tactical-crate</span>.glb");
+  return &lt;primitive object={scene} /&gt;;
+}</code></pre>
+              </div>
+              <p>One meter in the file is one unit in the scene, and the origin sits at the center of the base.</p>
+            </div>
+          </div>
+          <div role="tabpanel" id="g-panel-blender" aria-labelledby="g-tab-blender" hidden="until-found">
+            <div class="guide-body">
+              <ol>
+                <li>Choose File, Import, glTF 2.0 (.glb/.gltf) and pick <code><span data-slug-text>01-tactical-crate</span>.glb</code>.</li>
+                <li>Pro includes a Blender 5.2 .blend file for every prop if you would rather open the scene directly.</li>
+                <li>To change dimensions, edit the .forma source and rebuild it in about 40 ms:</li>
+              </ol>
+              <div class="code">
+                <div class="code-head"><span>shell</span><button type="button" class="copy-btn" data-copy>Copy</button></div>
+                <pre><code>npx -y forma-3d eval --strict --out out.glb <span data-slug-text>01-tactical-crate</span>.forma</code></pre>
+              </div>
+            </div>
+          </div>
+          <div role="tabpanel" id="g-panel-print" aria-labelledby="g-tab-print" hidden="until-found">
+            <div class="guide-body">
+              <p>STL files carry no units and most slicers read them as millimeters. These meshes are modeled in meters, so <span data-name-text>Tactical Armored Crate</span> opens 1000 times too small until you scale it. Every mesh is closed with 0 non-manifold edges.</p>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead><tr><th scope="col">Print scale</th><th scope="col">Size W x D x H (mm)</th><th scope="col">Solid volume</th><th scope="col">Slicer scale</th></tr></thead>
+                  <tbody id="print-rows"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="pricing-title">Free starter kit or Pro</h2></div>
+      <div class="compare table-scroll">
+        <table>
+          <thead>
+            <tr><td></td><th scope="col">Free MIT starter</th><th scope="col">FormaProps Pro</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Price</th><td><span class="price">$0</span></td><td><span class="price">$29 <small>one-time</small></span></td></tr>
+            <tr><th scope="row">Props</th><td>4, one from each family</td><td>All 16 across the four families</td></tr>
+            <tr><th scope="row">Formats</th><td>GLB, FBX, OBJ, STL, .forma source, SVG blueprint</td><td>The same, plus a Blender 5.2 .blend for each prop</td></tr>
+            <tr><th scope="row">License</th><td>MIT</td><td>Commercial license for 10 seats</td></tr>
+            <tr><th scope="row">Mesh checks</th><td colspan="2" class="mono">WT=ok | NM=0 on every prop</td></tr>
+            <tr><td></td><td><a class="btn" href="#catalog">Browse the catalog</a></td><td><a class="btn btn-amber" href="https://whop.com/khang-le/" data-pro-link>Get Pro on Whop</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>FormaProps by Khang Le</span>
+    <nav aria-label="Project links">
+      <a href="https://github.com/khanglvm/formaprops">Source on GitHub</a>
+      <a href="./LICENSE">MIT license</a>
+      <a href="./catalog.json">catalog.json</a>
+    </nav>
+  </div>
+</footer>
+
+<template id="card-tpl">
+  <li>
+    <button type="button" class="card">
+      <span class="card-img"><img width="800" height="600" loading="lazy" decoding="async" alt=""></span>
+      <span class="card-body">
+        <span class="card-name"></span>
+        <span class="card-stats"><span data-k="tris"></span><span data-k="glb"></span></span>
+      </span>
+    </button>
+  </li>
+</template>
+
+<script>
+const WHOP_PRO_URL = "https://whop.com/khang-le/formaprops-pro-16-watertight-3d-props/";
+
+const FALLBACK_CATALOG = [
+  {slug:"01-tactical-crate",name:"Tactical Armored Crate",category:"Storage & Logistics",free_starter:true,verts:1056,tris:2108,watertight:true,non_manifold_edges:0,size_m:[1.082,0.645,0.48],volume_m3:0.2301,glb_kb:62.6,stl_kb:103.0},
+  {slug:"02-cryo-canister",name:"Pressurized Cryo Canister",category:"Storage & Logistics",free_starter:false,verts:2746,tris:5504,watertight:true,non_manifold_edges:0,size_m:[0.56,0.56,1.084],volume_m3:0.1752,glb_kb:157.1,stl_kb:268.8},
+  {slug:"03-hex-ammo-case",name:"Hex Containment Case",category:"Storage & Logistics",free_starter:false,verts:263,tris:522,watertight:true,non_manifold_edges:0,size_m:[0.9,0.8,0.45],volume_m3:0.2015,glb_kb:22.2,stl_kb:25.6},
+  {slug:"04-modular-pallet",name:"Industrial Cargo Pallet",category:"Storage & Logistics",free_starter:false,verts:328,tris:676,watertight:true,non_manifold_edges:0,size_m:[1.2,1,0.21],volume_m3:0.0922,glb_kb:25.7,stl_kb:33.1},
+  {slug:"05-fusion-cell",name:"Octagonal Fusion Power Cell",category:"Power & Engineering",free_starter:true,verts:2749,tris:5502,watertight:true,non_manifold_edges:0,size_m:[0.742,0.64,0.97],volume_m3:0.1895,glb_kb:165.0,stl_kb:268.7},
+  {slug:"06-capacitor-bank",name:"Dual HV Capacitor Bank",category:"Power & Engineering",free_starter:false,verts:1840,tris:3684,watertight:true,non_manifold_edges:0,size_m:[1.1,0.64,1],volume_m3:0.3301,glb_kb:113.2,stl_kb:180.0},
+  {slug:"07-relay-junction",name:"Armored Relay Junction Box",category:"Power & Engineering",free_starter:false,verts:690,tris:1376,watertight:true,non_manifold_edges:0,size_m:[0.98,0.36,0.88],volume_m3:0.1884,glb_kb:47.9,stl_kb:67.3},
+  {slug:"08-cooling-turbine",name:"Ducted Cooling Turbine Unit",category:"Power & Engineering",free_starter:false,verts:800,tris:1612,watertight:true,non_manifold_edges:0,size_m:[0.98,0.52,0.92],volume_m3:0.2451,glb_kb:51.2,stl_kb:78.8},
+  {slug:"09-jersey-barrier",name:"Tactical Armored Barricade",category:"Outpost Architecture",free_starter:true,verts:302,tris:600,watertight:true,non_manifold_edges:0,size_m:[1.94,0.68,0.98],volume_m3:0.811,glb_kb:23.1,stl_kb:29.4},
+  {slug:"10-bollard-post",name:"Armored Perimeter Bollard",category:"Outpost Architecture",free_starter:false,verts:1374,tris:2744,watertight:true,non_manifold_edges:0,size_m:[0.48,0.48,1.03],volume_m3:0.0721,glb_kb:85.7,stl_kb:134.1},
+  {slug:"11-bulkhead-pillar",name:"Modular Bulkhead Structural Column",category:"Outpost Architecture",free_starter:false,verts:1476,tris:2972,watertight:true,non_manifold_edges:0,size_m:[0.68,0.68,2.4],volume_m3:0.5581,glb_kb:92.7,stl_kb:145.2},
+  {slug:"12-deck-grate-tile",name:"Modular 1m Industrial Deck Tile",category:"Outpost Architecture",free_starter:false,verts:326,tris:648,watertight:true,non_manifold_edges:0,size_m:[1,1,0.095],volume_m3:0.0722,glb_kb:26.1,stl_kb:31.7},
+  {slug:"13-comms-beacon",name:"Tactical Telemetry Comms Beacon",category:"Hardware & Mechanical",free_starter:true,verts:1584,tris:3164,watertight:true,non_manifold_edges:0,size_m:[0.94,0.94,1.41],volume_m3:0.0823,glb_kb:77.9,stl_kb:154.6},
+  {slug:"14-manifold-valve",name:"Flanged Pipe Manifold Valve",category:"Hardware & Mechanical",free_starter:false,verts:1281,tris:2574,watertight:true,non_manifold_edges:0,size_m:[0.975,0.42,0.862],volume_m3:0.0842,glb_kb:67.6,stl_kb:125.8},
+  {slug:"15-hydraulic-piston",name:"Heavy Hydraulic Actuator",category:"Hardware & Mechanical",free_starter:false,verts:761,tris:1526,watertight:true,non_manifold_edges:0,size_m:[1.4,0.28,0.3],volume_m3:0.0481,glb_kb:48.8,stl_kb:74.6},
+  {slug:"16-workstation-console",name:"Armored Outpost Terminal Console",category:"Hardware & Mechanical",free_starter:false,verts:249,tris:494,watertight:true,non_manifold_edges:0,size_m:[0.86,0.67,1.5],volume_m3:0.3877,glb_kb:19.6,stl_kb:24.2}
+];
+
+const VIEWS = {
+  beauty: { file: (s) => `previews/${s}_beauty.jpg`, size: "800 x 600 px", alt: (n) => `${n}, Cycles render` },
+  quad: { file: (s) => `previews/${s}_quad.jpg`, size: "768 x 768 px", alt: (n) => `${n}, front, right, top and isometric views` },
+  blueprint: { file: (s) => `previews/${s}_blueprint.svg`, size: "1200 x 900 SVG", alt: (n) => `${n}, dimensioned orthographic blueprint` }
+};
+const PRINT_SCALES = [1, 10, 35, 56];
+const DOWNLOAD_EXTS = ["glb", "fbx", "stl", "obj", "forma"];
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const intFmt = new Intl.NumberFormat("en-US");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+const state = { catalog: FALLBACK_CATALOG, slug: "01-tactical-crate", view: "beauty", filter: "all" };
+
+function bindProLinks() {
+  for (const a of $$("[data-pro-link]")) {
+    a.href = WHOP_PRO_URL;
+    a.target = "_blank";
+    a.rel = "noopener";
+  }
+}
+
+function isValidCatalog(data) {
+  return Array.isArray(data) && data.length > 0 &&
+    data.every((p) => p && typeof p.slug === "string" && typeof p.name === "string" && Array.isArray(p.size_m));
+}
+
+async function loadCatalog() {
+  if (location.protocol === "file:") return FALLBACK_CATALOG;
+  try {
+    const res = await fetch("./catalog.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    return isValidCatalog(data) ? data : FALLBACK_CATALOG;
+  } catch {
+    return FALLBACK_CATALOG;
+  }
+}
+
+const trimNum = (n, digits = 3) => Number(n.toFixed(digits)).toString();
+const kb = (n) => `${Number(n).toFixed(1)} KB`;
+const findProp = (slug) => state.catalog.find((p) => p.slug === slug);
+
+function manifoldText(p) {
+  const ok = p.watertight && p.non_manifold_edges === 0;
+  const label = `${p.watertight ? "Watertight" : "Open mesh"} / ${p.non_manifold_edges} non-manifold`;
+  const readout = `WT=${p.watertight ? "ok" : "fail"} | NM=${p.non_manifold_edges}`;
+  return { ok, label, readout };
+}
+
+/* Inspector */
+function setView(view) {
+  state.view = view;
+  const p = findProp(state.slug);
+  const v = VIEWS[view];
+  const file = v.file(p.slug);
+  $("#view-file").href = `./${file}`;
+  $("#view-file").textContent = file;
+  $("#view-size").textContent = v.size;
+}
+
+function renderInspector(p) {
+  const stage = $("#stage");
+  const imgs = Object.keys(VIEWS).map((key) => {
+    const img = $(`#img-${key}`);
+    const src = `./${VIEWS[key].file(p.slug)}`;
+    img.alt = VIEWS[key].alt(p.name);
+    if (img.getAttribute("src") !== src) img.src = src;
+    return img;
+  });
+  const active = imgs.find((img) => img.id === `img-${state.view}`);
+  if (!active.complete) {
+    stage.setAttribute("aria-busy", "true");
+    const done = () => stage.removeAttribute("aria-busy");
+    active.addEventListener("load", done, { once: true });
+    active.addEventListener("error", done, { once: true });
+  } else {
+    stage.removeAttribute("aria-busy");
+  }
+
+  $("#prop-name").textContent = p.name;
+  const tag = $("#prop-tag");
+  tag.textContent = p.free_starter ? "FREE MIT" : "PRO";
+  tag.className = `tag ${p.free_starter ? "tag-free" : "tag-pro"}`;
+
+  $("#s-category").textContent = p.category;
+  $("#s-tris").textContent = intFmt.format(p.tris);
+  $("#s-verts").textContent = intFmt.format(p.verts);
+  $("#s-size").textContent = `${p.size_m.map((n) => trimNum(n)).join(" x ")} m`;
+  $("#s-volume").textContent = `${trimNum(p.volume_m3, 4)} m³`;
+  $("#s-glb").textContent = kb(p.glb_kb);
+  $("#s-stl").textContent = kb(p.stl_kb);
+  const m = manifoldText(p);
+  const mf = $("#s-manifold");
+  mf.replaceChildren();
+  const label = document.createElement("span");
+  label.className = m.ok ? "manifold-ok" : "manifold-bad";
+  label.textContent = m.label;
+  const readout = document.createElement("span");
+  readout.className = "readout";
+  readout.textContent = m.readout;
+  mf.append(label, readout);
+
+  $("#free-actions").hidden = !p.free_starter;
+  $("#pro-actions").hidden = p.free_starter;
+  if (p.free_starter) {
+    for (const a of $$("#dl-grid a")) {
+      const ext = a.dataset.ext;
+      a.href = `./starter/${p.slug}/${p.slug}.${ext}`;
+      a.setAttribute("download", `${p.slug}.${ext}`);
+      a.setAttribute("aria-label", `Download ${p.name} as ${ext.toUpperCase()}`);
+    }
+    $('#dl-grid [data-size="glb"]').textContent = kb(p.glb_kb);
+    $('#dl-grid [data-size="stl"]').textContent = kb(p.stl_kb);
+  } else {
+    const free = state.catalog.find((x) => x.free_starter && x.category === p.category);
+    const btn = $("#try-free");
+    btn.hidden = !free;
+    if (free) {
+      btn.textContent = `View the free ${free.name}`;
+      btn.dataset.slug = free.slug;
+    }
+  }
+
+  setView(state.view);
+  renderGuides(p);
+}
+
+function renderGuides(p) {
+  for (const el of $$("[data-slug-text]")) el.textContent = p.slug;
+  for (const el of $$("[data-name-text]")) el.textContent = p.name;
+  const rows = PRINT_SCALES.map((s) => {
+    const mm = p.size_m.map((m) => {
+      const v = (m * 1000) / s;
+      return v >= 100 ? Math.round(v).toString() : v.toFixed(1);
+    }).join(" x ");
+    const cm3 = (p.volume_m3 * 1e6) / (s ** 3);
+    const vol = cm3 >= 1000 ? `${intFmt.format(Math.round(cm3 / 1000))} L` : `${cm3 >= 10 ? Math.round(cm3) : cm3.toFixed(1)} cm³`;
+    const pct = `${intFmt.format(Math.round(100000 / s))}%`;
+    return `<tr><td>${s === 1 ? "1:1" : `1:${s}`}</td><td>${mm}</td><td>${vol}</td><td>${pct}</td></tr>`;
+  });
+  $("#print-rows").innerHTML = rows.join("");
+}
+
+function selectProp(slug, { focus = false, scroll = false } = {}) {
+  const p = findProp(slug);
+  if (!p) return;
+  state.slug = slug;
+  renderInspector(p);
+  for (const btn of $$(".card")) {
+    if (btn.dataset.slug === slug) btn.setAttribute("aria-current", "true");
+    else btn.removeAttribute("aria-current");
+  }
+  history.replaceState(null, "", `#${slug}`);
+  if (scroll) {
+    $("#inspector").scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+  }
+  if (focus) $("#prop-name").focus({ preventScroll: true });
+}
+
+function stepProp(dir) {
+  const list = visibleProps();
+  const pool = list.some((p) => p.slug === state.slug) ? list : state.catalog;
+  const i = pool.findIndex((p) => p.slug === state.slug);
+  const next = pool[(i + dir + pool.length) % pool.length];
+  selectProp(next.slug);
+}
+
+/* Catalog grid */
+function visibleProps() {
+  return state.filter === "all" ? state.catalog : state.catalog.filter((p) => p.category === state.filter);
+}
+
+function renderGrid() {
+  const tpl = $("#card-tpl");
+  const frag = document.createDocumentFragment();
+  for (const p of state.catalog) {
+    const li = tpl.content.firstElementChild.cloneNode(true);
+    li.dataset.category = p.category;
+    const btn = $(".card", li);
+    btn.dataset.slug = p.slug;
+    btn.setAttribute("aria-label", `${p.name}${p.free_starter ? ", free MIT" : ""}`);
+    const img = $("img", li);
+    img.src = `./previews/${p.slug}_beauty.jpg`;
+    $(".card-name", li).textContent = p.name;
+    $('[data-k="tris"]', li).textContent = `${intFmt.format(p.tris)} tris`;
+    $('[data-k="glb"]', li).textContent = `${kb(p.glb_kb)} GLB`;
+    if (p.free_starter) {
+      const tag = document.createElement("span");
+      tag.className = "tag tag-free";
+      tag.textContent = "FREE MIT";
+      $(".card-img", li).append(tag);
+    }
+    btn.addEventListener("click", () => selectProp(p.slug, { focus: true, scroll: true }));
+    frag.append(li);
+  }
+  $("#grid").replaceChildren(frag);
+}
+
+function applyFilter(filter) {
+  state.filter = filter;
+  for (const b of $$("#filters .filter")) b.setAttribute("aria-pressed", String(b.dataset.filter === filter));
+  for (const li of $$("#grid > li")) li.hidden = filter !== "all" && li.dataset.category !== filter;
+}
+
+/* Tabs: roving tabindex, selection follows focus */
+function setupTabs(tablist, onSelect) {
+  const tabs = $$('[role="tab"]', tablist);
+  const panelFor = (tab) => document.querySelector(`[role="tabpanel"][aria-labelledby="${tab.id}"]`);
+  const untilFound = (panel) => panel.dataset.hideMode === "until-found";
+  for (const tab of tabs) {
+    const panel = panelFor(tab);
+    if (panel && panel.getAttribute("hidden") === "until-found") panel.dataset.hideMode = "until-found";
+  }
+  function select(tab, { focus = false } = {}) {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = panelFor(t);
+      if (!panel) continue;
+      if (on) panel.hidden = false;
+      else panel.hidden = untilFound(panel) ? "until-found" : true;
+    }
+    if (focus) tab.focus();
+    tab.scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest" });
+    onSelect?.(tab);
+  }
+  tablist.addEventListener("click", (e) => {
+    const tab = e.target.closest('[role="tab"]');
+    if (tab) select(tab);
+  });
+  tablist.addEventListener("keydown", (e) => {
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    const keys = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+    if (!(e.key in keys)) return;
+    e.preventDefault();
+    select(tabs[(keys[e.key] + tabs.length) % tabs.length], { focus: true });
+  });
+  for (const tab of tabs) {
+    panelFor(tab)?.addEventListener("beforematch", () => select(tab));
+  }
+  return { select, tabs };
+}
+
+function setupCopy() {
+  document.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-copy]");
+    if (!btn) return;
+    const code = btn.closest(".code").querySelector("pre").innerText;
+    try {
+      await navigator.clipboard.writeText(code);
+      btn.textContent = "Copied";
+    } catch {
+      btn.textContent = "Select and copy";
+    }
+    setTimeout(() => { btn.textContent = "Copy"; }, 1600);
+  });
+}
+
+async function init() {
+  bindProLinks();
+  setupCopy();
+  setupTabs($("#view-tabs"), (tab) => {
+    const view = tab.dataset.view;
+    const img = $(`#img-${view}`);
+    img.loading = "eager";
+    setView(view);
+  });
+  setupTabs($("#guide-tabs"));
+
+  $("#prev-prop").addEventListener("click", () => stepProp(-1));
+  $("#next-prop").addEventListener("click", () => stepProp(1));
+  $("#try-free").addEventListener("click", (e) => selectProp(e.currentTarget.dataset.slug, { focus: true }));
+  $("#filters").addEventListener("click", (e) => {
+    const b = e.target.closest(".filter");
+    if (b) applyFilter(b.dataset.filter);
+  });
+
+  state.catalog = await loadCatalog();
+  renderGrid();
+  applyFilter(state.filter);
+  const fromHash = decodeURIComponent(location.hash.slice(1));
+  const start = findProp(fromHash) ? fromHash : (state.catalog.find((p) => p.free_starter) || state.catalog[0]).slug;
+  selectProp(start);
+  if (!fromHash) history.replaceState(null, "", location.pathname + location.search);
+
+  addEventListener("hashchange", () => {
+    const slug = decodeURIComponent(location.hash.slice(1));
+    if (findProp(slug)) selectProp(slug, { scroll: true });
+  });
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+[
+  {
+    "slug": "01-tactical-crate",
+    "name": "Tactical Armored Crate",
+    "category": "Storage & Logistics",
+    "free_starter": true,
+    "verts": 1056,
+    "tris": 2108,
+    "watertight": true,
+    "non_manifold_edges": 0,
+    "size_m": [
+      1.082,
+      0.645,
+      0.48
+    ],
+    "volume_m3": 0.2301,
+    "glb_kb": 62.6,
+    "stl_kb": 103.0
+  },
+  {
+    "slug": "02-cryo-canister",
+    "name": "Pressurized Cryo Canister",
+    "category": "Storage & Logistics",
+    "free_starter": false,
+    "verts": 2746,
+    "tris": 5504,
+    "watertight": true,
+    "non_manifold_edges": 0,
+    "size_m": [
+      0.56,
+      0.56,
+      1.084
+    ],
+    "volume_m3": 0.1752,
+    "glb_kb": 157.1,
+    "stl_kb": 268.8
+  },
+  {
+    "slug": "03-hex-ammo-case",
+    "name": "Hex Containment Case",
+    "category": "Storage & Logistics",
+    "free_starter": false,
+    "verts": 263,
+    "tris": 522,
+    "watertight": true,
+    "non_manifold_edges": 0,
+    "size_m": [
+      0.9,
+      0.8,
+      0.45
+    ],
+    "volume_m3": 0.2015,
+    "glb_kb": 22.2,
+    "stl_kb": 25.6
+  },
+  {
+    "slug": "04-modular-pallet",
+    "name": "Industrial Cargo Pallet",
+    "category": "Storage & Logistics",
+    "free_starter": false,
+    "verts": 328,
+    "tris": 676,
+    "watertight": true,
+    "non_manifold_edges": 0,
+    "size_m": [
+      1.2,
+      1,
+      0.21
+    ],
+    "volume_m3": 0.0922,
+    "glb_kb": 25.7,
+    "stl_kb": 33.1
+  },
+  {
+    "slug": "05-fusion-cell",
+    "name": "Octagonal Fusion Power Cell",
+    "category": "Power & Engineering",
+    "free_starter": true,
+    "verts": 2749,
+    "tris": 5502,
+    "watertight": true,
+    "non_manifold_edges": 0,
+    "size_m": [
+      0.742,
+      0.64,
+      0.97
+    ],
+    "volume_m3": 0.1895,
+    "glb_kb": 165.0,
+    "stl_kb": 268.7
+  },
+  {
+    "slug": "06-capacitor-bank",
+    "name": "Dual HV Capacitor Bank",
+    "category": "Power & Engineering",
+    "free_starter": false,
+    "verts": 1840,
+    "tris": 3684,
+    "watertight": true,
+    "non_manifold_edges": 0,
+    "size_m": [
+      1.1,
+      0.64,
+      1
+    ],
+    "volume_m3": 0.3301,
+    "glb_kb": 113.2,
+    "stl_kb": 180.0
+  },
+  {
+    "slug": "07-relay-junction",
+    "name": "Armored Relay Junction Box",
+    "category": "Power & Engineering",
+    "free_starter": false,
+    "verts": 690,
+    "tris": 1376,
+    "watertight": true,
+    "non_manifold_edges": 0,
+    "size_m": [
+      0.98,
+      0.36,
+      0.88
+    ],
+    "volume_m3": 0.1884,
+    "glb_kb": 47.9,
+    "stl_kb": 67.3
+  },
+  {
+    "slug": "08-cooling-turbine",
+    "name": "Ducted Cooling Turbine Unit",
+    "category": "Power & Engineering",
+    "free_starter": false,
+    "verts": 800,
+    "tris": 1612,
+    "watertight": true,
+    "non_manifold_edges": 0,
+    "size_m": [
+      0.98,
+      0.52,
+      0.92
+    ],
+    "volume_m3": 0.2451,
+    "glb_kb": 51.2,
+    "stl_kb": 78.8
+  },
+  {
+    "slug": "09-jersey-barrier",
+    "name": "Tactical Armored Barricade",
+    "category": "Outpost Architecture",
+    "free_starter": true,
+    "verts": 302,
+    "tris": 600,
+    "watertight": true,
+    "non_manifold_edges": 0,
+    "size_m": [
+      1.94,
+      0.68,
+      0.98
+    ],
+    "volume_m3": 0.811,
+    "glb_kb": 23.1,
+    "stl_kb": 29.4
+  },
+  {
+    "slug": "10-bollard-post",
+    "name": "Armored Perimeter Bollard",
+    "category": "Outpost Architecture",
+    "free_starter": false,
+    "verts": 1374,
+    "tris": 2744,
+    "watertight": true,
+    "non_manifold_edges": 0,
+    "size_m": [
+      0.48,
+      0.48,
+      1.03
+    ],
+    "volume_m3": 0.0721,
+    "glb_kb": 85.7,
+    "stl_kb": 134.1
+  },
+  {
+    "slug": "11-bulkhead-pillar",
+    "name": "Modular Bulkhead Structural Column",
+    "category": "Outpost Architecture",
+    "free_starter": false,
+    "verts": 1476,
+    "tris": 2972,
+    "watertight": true,
+    "non_manifold_edges": 0,
+    "size_m": [
+      0.68,
+      0.68,
+      2.4
+    ],
+    "volume_m3": 0.5581,
+    "glb_kb": 92.7,
+    "stl_kb": 145.2
+  },
+  {
+    "slug": "12-deck-grate-tile",
+    "name": "Modular 1m Industrial Deck Tile",
+    "category": "Outpost Architecture",
+    "free_starter": false,
+    "verts": 326,
+    "tris": 648,
+    "watertight": true,
+    "non_manifold_edges": 0,
+    "size_m": [
+      1,
+      1,
+      0.095
+    ],
+    "volume_m3": 0.0722,
+    "glb_kb": 26.1,
+    "stl_kb": 31.7
+  },
+  {
+    "slug": "13-comms-beacon",
+    "name": "Tactical Telemetry Comms Beacon",
+    "category": "Hardware & Mechanical",
+    "free_starter": true,
+    "verts": 1584,
+    "tris": 3164,
+    "watertight": true,
+    "non_manifold_edges": 0,
+    "size_m": [
+      0.94,
+      0.94,
+      1.41
+    ],
+    "volume_m3": 0.0823,
+    "glb_kb": 77.9,
+    "stl_kb": 154.6
+  },
+  {
+    "slug": "14-manifold-valve",
+    "name": "Flanged Pipe Manifold Valve",
+    "category": "Hardware & Mechanical",
+    "free_starter": false,
+    "verts": 1281,
+    "tris": 2574,
+    "watertight": true,
+    "non_manifold_edges": 0,
+    "size_m": [
+      0.975,
+      0.42,
+      0.862
+    ],
+    "volume_m3": 0.0842,
+    "glb_kb": 67.6,
+    "stl_kb": 125.8
+  },
+  {
+    "slug": "15-hydraulic-piston",
+    "name": "Heavy Hydraulic Actuator",
+    "category": "Hardware & Mechanical",
+    "free_starter": false,
+    "verts": 761,
+    "tris": 1526,
+    "watertight": true,
+    "non_manifold_edges": 0,
+    "size_m": [
+      1.4,
+      0.28,
+      0.3
+    ],
+    "volume_m3": 0.0481,
+    "glb_kb": 48.8,
+    "stl_kb": 74.6
+  },
+  {
+    "slug": "16-workstation-console",
+    "name": "Armored Outpost Terminal Console",
+    "category": "Hardware & Mechanical",
+    "free_starter": false,
+    "verts": 249,
+    "tris": 494,
+    "watertight": true,
+    "non_manifold_edges": 0,
+    "size_m": [
+      0.86,
+      0.67,
+      1.5
+    ],
+    "volume_m3": 0.3877,
+    "glb_kb": 19.6,
+    "stl_kb": 24.2
+  }
+]

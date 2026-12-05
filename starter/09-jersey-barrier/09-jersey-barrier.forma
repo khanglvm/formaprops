@@ -1,0 +1,19 @@
+profile = extrude2d([
+  (-0.34, 0.0), (0.34, 0.0),
+  (0.34, 0.18), (0.20, 0.36),
+  (0.14, 0.96), (-0.14, 0.96),
+  (-0.20, 0.36), (-0.34, 0.18)
+], -0.95, 0.95)
+  | rot(90, 0, 90)
+  | align_z0(0.0)
+  | cut(box(0.28, 0.80, 0.12), at=[(-0.52, 0, 0.06), (0.52, 0, 0.06)])
+  | mat("cast_concrete", color=(0.44, 0.45, 0.44), metallic=0.06, roughness=0.78)
+armor_cap = box(1.94, 0.32, 0.10, z0=0.88)
+  | bevel(vertical, 0.03, segs=2)
+  | mat("gunmetal", color=(0.18, 0.20, 0.23), metallic=0.72, roughness=0.36)
+stripe = box(1.50, 0.36, 0.14, z0=0.62)
+  | mat("hazard_amber", color=(0.86, 0.58, 0.12), metallic=0.35, roughness=0.38)
+rib = box(0.09, 0.52, 0.86, z0=0.08)
+  | mat("gunmetal", color=(0.18, 0.20, 0.23), metallic=0.72, roughness=0.36)
+final = profile | add(armor_cap) | add(stripe)
+  | add(rib, at=[(-0.78, 0, 0), (0.0, 0, 0), (0.78, 0, 0)])
