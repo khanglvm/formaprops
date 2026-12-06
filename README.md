@@ -25,3 +25,5 @@ The `starter/` folder ships **4 complete commercial-use MIT props** (`GLB`, `FBX
 ## FormaProps Pro ($29 One-Time)
 
 Unlocks all **16 modular hard-surface props** across 4 families (Storage & Logistics, Power & Engineering, Outpost Architecture, Hardware & Mechanical) in `GLB`, `FBX`, `OBJ`, `STL`, `Blender 5.2 .blend`, `.forma` CAD sources, and `.svg` blueprints with a 10-seat commercial license.
+
+**Bundle and Save $28:** Get **FormaProps Pro + TerraKit Pro + StudioLume Pro** together in the [3D Creator Studio Bundle ($59 one-time on Whop)](https://whop.com/khang-le/3d-creator-studio-bundle-studiolume-terrakit-formaprops/).
