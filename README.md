@@ -2,7 +2,7 @@
 
 **Watertight parametric hard-surface 3D props (`GLB`, `FBX`, `OBJ`, 3D-printable `STL`, and `Blender 5.2 LTS` `.blend`) built with strict manifold CAD (`WT=ok`, `0` non-manifold edges).**
 
-**[Live Interactive 3D Showcase](https://khanglvm.github.io/formaprops/)** | **[Get All 16 Props on Whop ($29 one-time)](https://whop.com/khang-le/formaprops-pro-16-watertight-3d-props/)**
+**[Live Interactive 3D Showcase](https://khanglvm.github.io/formaprops/)** | **[Free MIT Starter Pack ($0 on Whop)](https://whop.com/khang-le/formaprops-free-starter-4-watertight-3d-cad-props-glb-fbx-stl-obj-mit/)** | **[Get All 16 Props on Whop ($29 one-time)](https://whop.com/khang-le/formaprops-pro-16-watertight-3d-props/)**
 
 ![FormaProps Blender 5.2 Cycles Showcase](renders/formaprops-showcase-2x2.jpg)
 
